@@ -1,0 +1,278 @@
+{
+  "schema_name": "BioMedTaxonomy-Bench Literature Curation Schema",
+  "schema_version": "1.0",
+  "description": "17-column tabular extraction schema used with the Paperclip dataset builder to curate single-diagnosis, clinically verified figure panels from open-access PubMed Central (PMC) articles for hierarchical biomedical VQA.",
+  "row_key_format": "fig:<PMCID>:<figure_number>:<panel_id> (panel_id = 'whole' for single-panel figures)",
+  "dataset_level_constraints": {
+    "max_rows_per_figure": 1,
+    "max_rows_per_article": 2,
+    "max_rows_per_patient": 1,
+    "min_panel_short_side_px": 224,
+    "required_license_policy": "Derivative-permitting open-access license verified via Europe PMC (e.g., CC BY, CC BY-NC, CC BY-SA, CC0). No-Derivatives (ND) and unlicensed articles are excluded.",
+    "single_answer_rule": "Exactly one firm final diagnosis per chosen panel from the controlled vocabulary; co-existing option-level findings visible in the chosen panel are excluded."
+  },
+  "columns": [
+    {
+      "position": 0,
+      "label": "image",
+      "value_type": "image",
+      "required": true,
+      "options": [],
+      "examples": [],
+      "description": "Full figure file reference from the open-access PMC article together with its figure caption. No cropping occurs at extraction time; the stored file is the full figure (single-panel or multi-panel composite) and the panel column identifies which panel to retain. The chosen panel's short side must be at least 224 px in the stored file."
+    },
+    {
+      "position": 1,
+      "label": "panel",
+      "value_type": "text",
+      "required": true,
+      "options": [],
+      "examples": [
+        "whole figure",
+        "B (top right)",
+        "A (left)",
+        "2 (bottom left)",
+        "left image"
+      ],
+      "description": "Identifier and spatial location of the single panel to retain from the stored figure file. Use 'whole figure' for single-panel figures; for multi-panel figures record the caption letter/number plus composite position (or spatial description if unlabelled). Exactly one panel per row."
+    },
+    {
+      "position": 2,
+      "label": "panel caption",
+      "value_type": "text",
+      "required": true,
+      "options": [],
+      "examples": [],
+      "description": "Verbatim figure-caption text describing only the chosen panel (plus a shared opening clause only if required to interpret the panel). Exclude caption text belonging exclusively to other panels."
+    },
+    {
+      "position": 3,
+      "label": "panel count",
+      "value_type": "integer",
+      "required": true,
+      "options": [],
+      "examples": [1, 2, 4],
+      "description": "Total number of panels present in the stored figure file, counted from caption labels and visual inspection (1 for single-panel figures)."
+    },
+    {
+      "position": 4,
+      "label": "other panels",
+      "value_type": "text",
+      "required": false,
+      "options": [],
+      "examples": [
+        "axial CT of the chest; histology (H&E)",
+        "narrow-band imaging of the same lesion; post-resection defect"
+      ],
+      "description": "Short description of what non-chosen panels in a multi-panel figure depict. Empty for single-panel figures. Non-chosen panels are not required to satisfy modality, overlay, or single-view constraints."
+    },
+    {
+      "position": 5,
+      "label": "axis",
+      "value_type": "categorical",
+      "required": true,
+      "options": [
+        "Chest X-ray finding",
+        "GI endoscopy lesion"
+      ],
+      "examples": [],
+      "description": "Benchmark taxonomic axis determined by the modality and anatomical organ of the chosen panel (configured per builder dataset; e.g., the 2-axis expansion set shown here or the 8-axis radiology/ultrasound core sets). Other panels do not determine the axis."
+    },
+    {
+      "position": 6,
+      "label": "diagnosis",
+      "value_type": "categorical",
+      "required": true,
+      "options": [
+        "lung adenocarcinoma",
+        "squamous cell carcinoma of the lung",
+        "small cell lung carcinoma",
+        "pulmonary metastases",
+        "pulmonary hamartoma",
+        "thymoma",
+        "mediastinal lymphoma",
+        "bacterial pneumonia",
+        "pulmonary tuberculosis",
+        "lung abscess",
+        "aspergilloma",
+        "Pneumocystis pneumonia",
+        "COVID-19 pneumonia",
+        "pulmonary hydatid cyst",
+        "pneumothorax",
+        "pleural effusion",
+        "empyema",
+        "malignant pleural mesothelioma",
+        "solitary fibrous tumour of the pleura",
+        "pericardial effusion",
+        "cardiogenic pulmonary oedema",
+        "sarcoidosis",
+        "pulmonary sequestration",
+        "congenital pulmonary airway malformation",
+        "colorectal adenoma",
+        "sessile serrated lesion",
+        "hyperplastic polyp",
+        "colorectal adenocarcinoma",
+        "gastric adenocarcinoma",
+        "oesophageal squamous cell carcinoma",
+        "oesophageal adenocarcinoma",
+        "gastrointestinal stromal tumour",
+        "gastrointestinal neuroendocrine tumour",
+        "gastric MALT lymphoma",
+        "gastrointestinal lipoma",
+        "Peutz-Jeghers polyp",
+        "Barrett's oesophagus",
+        "ulcerative colitis",
+        "Crohn's disease",
+        "eosinophilic oesophagitis",
+        "Candida oesophagitis",
+        "cytomegalovirus colitis",
+        "pseudomembranous colitis",
+        "peptic ulcer",
+        "angiodysplasia",
+        "oesophageal varices",
+        "gastric antral vascular ectasia",
+        "Dieulafoy lesion"
+      ],
+      "examples": [],
+      "description": "Single firm final diagnosis for the patient and finding depicted in the chosen panel, mapped onto a controlled vocabulary (at most 50 options per builder dataset; 48-option Chest X-ray + GI endoscopy expansion vocabulary shown). Suspected, probable, favoured, consistent-with, suggestive-of, or differential-only wording is ineligible. Bilateral or multifocal presentations of a single disease count as one diagnosis."
+    },
+    {
+      "position": 7,
+      "label": "modality",
+      "value_type": "categorical",
+      "required": true,
+      "options": [
+        "X-ray (plain radiograph)",
+        "Endoscopy (white-light)"
+      ],
+      "examples": [],
+      "description": "Imaging modality of the chosen panel only (configured to match the target axes of the builder dataset). Non-target sub-modalities (e.g., CT scouts/fluoroscopy for plain radiographs; NBI, chromoendoscopy, EUS, capsule endoscopy, or ex-vivo photos for white-light endoscopy) are excluded."
+    },
+    {
+      "position": 8,
+      "label": "specimen",
+      "value_type": "categorical",
+      "required": true,
+      "options": [
+        "in vivo human patient"
+      ],
+      "examples": [],
+      "description": "Subject imaged in the chosen panel. Only in vivo human patient images are eligible; ex vivo specimens, phantoms, and animal images in the chosen panel are excluded."
+    },
+    {
+      "position": 9,
+      "label": "body part",
+      "value_type": "text",
+      "required": true,
+      "options": [],
+      "examples": [
+        "lung: right upper lobe",
+        "pleura: left",
+        "colon: sigmoid",
+        "stomach: antrum",
+        "oesophagus: distal third"
+      ],
+      "description": "Anatomical location of the finding written as 'organ: sub-site' using the article's wording (including laterality when reported)."
+    },
+    {
+      "position": 10,
+      "label": "reference standard",
+      "value_type": "categorical",
+      "required": true,
+      "options": [
+        "histopathology",
+        "surgery",
+        "microbiology or laboratory",
+        "endoscopic diagnosis",
+        "CT or follow-up imaging",
+        "clinical diagnosis with stated criteria",
+        "not stated"
+      ],
+      "examples": [],
+      "description": "Method by which the final diagnosis was established for this specific patient. Every row must satisfy the diagnosis-specific reference standard gate (e.g., histopathology/cytology/surgery for tumours and polyps; microbiology/pathology for infections; CT/echo/drainage for pneumothorax/effusion). Review/pictorial examples without stated basis, category-only scores (LI-RADS/TI-RADS/BI-RADS), hedged wording, and 'not stated' are rejected."
+    },
+    {
+      "position": 11,
+      "label": "sequence or phase",
+      "value_type": "text",
+      "required": true,
+      "options": [],
+      "examples": [
+        "PA",
+        "AP, supine",
+        "lateral",
+        "white-light, retroflexed view of the cardia",
+        "white-light, sigmoid colon"
+      ],
+      "description": "Acquisition projection, sequence, contrast phase, or endoscopic view of the chosen panel in the article's wording."
+    },
+    {
+      "position": 12,
+      "label": "overlay",
+      "value_type": "categorical",
+      "required": true,
+      "options": [
+        "none",
+        "arrow or circle",
+        "text",
+        "several"
+      ],
+      "examples": [],
+      "description": "Burned-in annotations present on the chosen panel only. Panels with burned-in text naming the diagnosis or patient-identifying text over the image field of view are excluded. Arrows, circles, calipers, and black-frame header text are recorded here for downstream blind-verified inpainting."
+    },
+    {
+      "position": 13,
+      "label": "patient",
+      "value_type": "text",
+      "required": false,
+      "options": [],
+      "examples": [
+        "Case 2, 44-year-old man",
+        "61-year-old woman (single case)"
+      ],
+      "description": "De-identified case label, age, and sex as stated in the article, used to enforce the at-most-one-panel-per-patient deduplication rule."
+    },
+    {
+      "position": 14,
+      "label": "licence",
+      "value_type": "text",
+      "required": false,
+      "options": [],
+      "examples": [
+        "CC BY 4.0",
+        "CC BY-NC 4.0",
+        "CC0"
+      ],
+      "description": "Short reuse license identifier verified against the article's Europe PMC record (https://europepmc.org/article/PMC/<PMCID>) and article full text, taking the stricter of the two. Articles carrying ND terms or lacking an open reuse license are excluded."
+    },
+    {
+      "position": 15,
+      "label": "publication date",
+      "value_type": "date",
+      "required": false,
+      "options": [],
+      "examples": [
+        "2024-06-15",
+        "2025-11",
+        "2026"
+      ],
+      "description": "Publication date of the source article (YYYY-MM-DD when available, otherwise YYYY-MM or YYYY), used for temporal recency and contamination audits."
+    },
+    {
+      "position": 16,
+      "label": "paper type",
+      "value_type": "categorical",
+      "required": false,
+      "options": [
+        "case report",
+        "case series",
+        "original research",
+        "review",
+        "pictorial review / educational",
+        "other"
+      ],
+      "examples": [],
+      "description": "Publication type of the source article. Review and pictorial-essay example figures without patient-level diagnostic confirmation are excluded at the reference-standard gate."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Virtual environments & uv
+.venv/
+venv/
+.uv/
+
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+
+# Data, raw model outputs, and run artifacts
+data/
+work/
+raw/
+batch_state/
+jev_work/
+out/
+results_*.jsonl
+*.safetensors
+*.bin
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
