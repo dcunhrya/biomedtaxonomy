@@ -33,6 +33,7 @@ biomedtaxonomy-bench/
 │   ├── score_closed.py          # Closed-MCQ parser, label prior, & image-clustered bootstrap scorer
 │   ├── compute_metrics.py       # Full closed-MCQ, imaging-type pattern, & contamination audit suite
 │   ├── analyze_sec5.py          # Section 5 analyses (Exp. 1-3: depth survival, open-vs-closed, medical pairs)
+│   ├── analyze_breakdown.py     # Section 5.4 perception breakdown, shared blind spots, & oncology clinical risk
 │   ├── build_abstain_jobs.py    # Stratified 500-ladder abstention-prompt ablation job builder
 │   ├── analyze_abstain.py       # Abstention ablation scorer, paired deltas, & transition analysis
 │   ├── analyze_curation.py      # PMC literature vs. public dataset curation & temporal recency audit
