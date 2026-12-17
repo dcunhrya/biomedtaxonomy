@@ -14,7 +14,7 @@ Official evaluation code, statistical analysis suite, and open-access literature
 
 Every ladder supports two paired evaluation formats derived from the identical taxonomy tree:
 
-1. **Single-Turn Unconditioned Open VQA (Primary):** One natural clinical question with no candidate list or parent hint. Responses are mapped gold-blind onto a taxonomy node by **BioMed-Jev** (a two-adapter LoRA ensemble on `h2oai/h2o-lightning-4b`) and scored deterministically along the ladder's gold path `(g0, g1[, g2])` with monotonic per-level accuracy (`L0 >= L1 >= L2`) and 9 exhaustive error buckets (`full_hit`, `stopped_coarse_L0/L1`, `wrong_sib_L1/L2`, `wrong_L0`, `off_taxonomy`, `hedged`, `no_answer`).
+1. **Single-Turn Unconditioned Open VQA (Primary):** One natural clinical question with no candidate list or parent hint. Responses are mapped gold-blind onto a taxonomy node by **BioMed-Jev** (a single merged `r=64` LoRA adapter on `h2oai/h2o-lightning-4b`) and scored deterministically along the ladder's gold path `(g0, g1[, g2])` with monotonic per-level accuracy (`L0 >= L1 >= L2`) and 9 exhaustive error buckets (`full_hit`, `stopped_coarse_L0/L1`, `wrong_sib_L1/L2`, `wrong_L0`, `off_taxonomy`, `hedged`, `no_answer`).
 2. **Multi-Turn Sibling-Only Closed MCQ (Diagnostic Upper Bound):** Teacher-forced L0–L2 turns presenting 2–5 mutually exclusive taxonomy siblings per turn, paired with matched text-only controls to quantify non-visual shortcuts and true visual gain.
 
 ---
@@ -77,13 +77,13 @@ uv run pytest tests/test_scoring.py
 
 ### 2. Download Dataset & BioMed-Jev Judge Weights
 
-Download the benchmark dataset and judge adapters from Hugging Face (set `HF_TOKEN` if authenticating):
+Download the benchmark dataset and single-adapter BioMed-Jev judge from Hugging Face (set `HF_TOKEN` if authenticating):
 
 ```bash
-uv run --with huggingface-hub huggingface-cli download \
+uv run --with huggingface-hub hf download \
   mmbu/BioMedTaxonomy-Bench-v72 --repo-type dataset --local-dir ./data
 
-uv run --with huggingface-hub huggingface-cli download \
+uv run --with huggingface-hub hf download \
   mmbu/BioMed-Jev --local-dir ./biomed_jev
 ```
 
@@ -144,16 +144,14 @@ uv run python -m eval.score_open prep \
   --stem open_hier_v72_img \
   --condition img
 
-# Step 5b: Run BioMed-Jev FINALr3 two-adapter ensemble (on a CUDA GPU)
-python ./biomed_jev/code/jev_r6/pod/r6_infer.py \
-  --adapter ./biomed_jev/adapters/E2r3 \
-  --rows ./work/jev/rows_infer_img.jsonl \
-  --out ./work/jev/preds_E2r3.jsonl
-
-python ./biomed_jev/code/jev_r6/pod/r6_infer.py \
-  --adapter ./biomed_jev/adapters/E2r3b \
-  --rows ./work/jev/rows_infer_img.jsonl \
-  --out ./work/jev/preds_E2r3b.jsonl
+# Step 5b: Run BioMed-Jev single merged LoRA adapter (auto-detects CUDA / Apple MPS / CPU)
+PYTHONPATH=./biomed_jev uv run --with torch --with peft --with transformers --with safetensors \
+  python -m biomed_jev.infer \
+    --adapter ./biomed_jev \
+    --input ./work/jev/rows_infer_img.jsonl \
+    --out ./work/jev/scored_infer_img.jsonl \
+    --save-preds ./work/jev/preds_img.jsonl \
+    --no-rules
 
 # Step 5c: Combine rules + BioMed-Jev predictions and compute hierarchical metrics (2,000 bootstrap CIs)
 uv run python -m eval.score_open score \
@@ -161,8 +159,7 @@ uv run python -m eval.score_open score \
   --preds-dir ./work/jev \
   --out-dir ./work/scored \
   --condition img \
-  --preds-a ./work/jev/preds_E2r3.jsonl \
-  --preds-b ./work/jev/preds_E2r3b.jsonl \
+  --preds ./work/jev/preds_img.jsonl \
   --threshold 0.55 \
   --bootstrap 2000
 ```

@@ -334,7 +334,7 @@ def test_end_to_end_prep_and_score_cli(tmp_path: Path) -> None:
                 str(work_dir),
                 "--condition",
                 cond,
-                "--preds-a",
+                "--preds",
                 str(preds_p),
                 "--bootstrap",
                 "100",
@@ -342,6 +342,37 @@ def test_end_to_end_prep_and_score_cli(tmp_path: Path) -> None:
             check=True,
             stdout=subprocess.DEVNULL,
         )
+
+    # Also verify direct biomed_jev.infer {"rid", "map", "exact"} JSONL works with --preds
+    infer_img = [json.loads(l) for l in (work_dir / "rows_infer_img.jsonl").open(encoding="utf-8") if l.strip()]
+    direct_p = work_dir / "direct_infer_img.jsonl"
+    with direct_p.open("w", encoding="utf-8") as fp:
+        for ir in infer_img:
+            fp.write(json.dumps({"rid": ir["rid"], "map": ir["keys"][0], "exact": True}) + "\n")
+    direct_out = tmp_path / "direct_out"
+    subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "eval.score_open",
+            "score",
+            "--data-dir",
+            str(art_dir),
+            "--preds-dir",
+            str(work_dir),
+            "--out-dir",
+            str(direct_out),
+            "--condition",
+            "img",
+            "--preds",
+            str(direct_p),
+            "--bootstrap",
+            "50",
+        ],
+        check=True,
+        stdout=subprocess.DEVNULL,
+    )
+    assert (direct_out / "summary_img.json").exists()
 
     summary = json.loads((work_dir / "summary_text.json").read_text(encoding="utf-8"))
     pt = summary["metrics"]["MockModel"]["pt"]

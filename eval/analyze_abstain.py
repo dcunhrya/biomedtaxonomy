@@ -251,27 +251,30 @@ def cmd_analyze(
                 m_map, m_ex, src = r["rule"]["map"], r["rule"]["exact"], "rule"
             else:
                 qa = pa[rid]
-                keys = qa["keys"]
-                if pb:
-                    qb = pb[rid]
-                    assert keys == qb["keys"]
-                    mp = [(qa["map_probs"][i] + qb["map_probs"][i]) / 2.0 for i in range(len(keys))]
-                    qs = (qa, qb)
+                if "map" in qa and "map_probs" not in qa and not pb:
+                    m_map, m_ex = qa["map"], qa.get("exact")
                 else:
-                    mp = qa["map_probs"]
-                    qs = (qa,)
-                idx = max(range(len(keys)), key=mp.__getitem__)
-                k = keys[idx]
-                if k in S.REASON_KEYS:
-                    m_map, m_ex = k, None
-                else:
-                    xs = [
-                        q["exact_probs"][0]
-                        for q in qs
-                        if q.get("exact_probs") and max(range(len(keys)), key=q["map_probs"].__getitem__) == idx
-                    ]
-                    pe = sum(xs) / len(xs) if xs else None
-                    m_map, m_ex = k, ((pe >= threshold) if pe is not None else True)
+                    keys = qa["keys"]
+                    if pb:
+                        qb = pb[rid]
+                        assert keys == qb["keys"]
+                        mp = [(qa["map_probs"][i] + qb["map_probs"][i]) / 2.0 for i in range(len(keys))]
+                        qs = (qa, qb)
+                    else:
+                        mp = qa["map_probs"]
+                        qs = (qa,)
+                    idx = max(range(len(keys)), key=mp.__getitem__)
+                    k = keys[idx]
+                    if k in S.REASON_KEYS:
+                        m_map, m_ex = k, None
+                    else:
+                        xs = [
+                            q["exact_probs"][0]
+                            for q in qs
+                            if q.get("exact_probs") and max(range(len(keys)), key=q["map_probs"].__getitem__) == idx
+                        ]
+                        pe = sum(xs) / len(xs) if xs else None
+                        m_map, m_ex = k, ((pe >= threshold) if pe is not None else True)
                 src = "model"
             res = S.classify_ladder(tax[hk], lad["gold_path"], m_map, m_ex)
             rec = {
@@ -377,8 +380,9 @@ def main() -> None:
     ap.add_argument("--sample-file", type=Path, default=None, help="Sample manifest JSONL (defaults to <abstain-dir>/sample_500_ladders.jsonl)")
     ap.add_argument("--sample-n", type=int, default=500, help="Sample size embedded in job stem (default: 500)")
     ap.add_argument("--baseline-scored", type=Path, default=Path("work/scored/scored_img.jsonl"), help="Baseline scored_img.jsonl path")
-    ap.add_argument("--preds-a", type=Path, default=None, help="BioMed-Jev adapter A predictions JSONL (defaults to <jev-dir>/preds_E2r3.jsonl)")
-    ap.add_argument("--preds-b", type=Path, default=None, help="Optional BioMed-Jev adapter B predictions JSONL (defaults to <jev-dir>/preds_E2r3b.jsonl)")
+    ap.add_argument("--preds", type=Path, default=None, help="BioMed-Jev single-adapter predictions JSONL (defaults to <jev-dir>/preds.jsonl)")
+    ap.add_argument("--preds-a", type=Path, default=None, help="Alias for --preds (or adapter A predictions for custom two-adapter ensembling)")
+    ap.add_argument("--preds-b", type=Path, default=None, help="Optional adapter B predictions JSONL for custom two-adapter ensembling")
     ap.add_argument(
         "--models",
         default=",".join(DEFAULT_MODELS),
@@ -397,8 +401,9 @@ def main() -> None:
     if args.cmd == "prep":
         cmd_prep(args.data_dir, args.abstain_dir, raw_dir, jev_dir, models, sample_file, args.sample_n)
     else:
-        preds_a = args.preds_a or (jev_dir / "preds_E2r3.jsonl")
-        preds_b = args.preds_b or (jev_dir / "preds_E2r3b.jsonl")
+        default_single = jev_dir / "preds.jsonl"
+        preds_a = args.preds or args.preds_a or (default_single if default_single.exists() else jev_dir / "preds_E2r3.jsonl")
+        preds_b = args.preds_b if (args.preds or args.preds_a or default_single.exists()) else (jev_dir / "preds_E2r3b.jsonl")
         cmd_analyze(
             args.data_dir,
             jev_dir,

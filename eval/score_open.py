@@ -9,8 +9,8 @@ Pipeline:
          the benchmark taxonomy (`taxonomy_v72.json`); sends all remaining free-text
          answers to BioMed-Jev (`rows_infer_<condition>.jsonl`).
   2. `score`:
-       - Combines rule predictions + BioMed-Jev predictions (single adapter via `--preds-a`,
-         or the two-adapter FINALr3 ensemble via `--preds-a` + `--preds-b`) to obtain a
+       - Combines rule predictions + BioMed-Jev predictions (single merged `r=64` LoRA via
+         `--preds`, or an optional custom adapter pair via `--preds-a` + `--preds-b`) to obtain a
          single mapped taxonomy node `map` and `exact` bit per ladder.
        - Scores every ladder monotonically along its gold path `(g0, g1[, g2])`:
            * Monotonic per-level accuracy: `L0 >= L1 >= L2`, `full_hit`, `depth_frac`
@@ -23,7 +23,7 @@ Pipeline:
 
 Examples:
   python -m eval.score_open prep  --data-dir ./work --raw-dir ./work/raw --out-dir ./work/jev --models gemini-4-neon
-  python -m eval.score_open score --data-dir ./work --preds-dir ./work/jev --out-dir ./work/scored --preds-a E2r3.jsonl --preds-b E2r3b.jsonl
+  python -m eval.score_open score --data-dir ./work --preds-dir ./work/jev --out-dir ./work/scored --preds ./work/jev/preds_img.jsonl
 """
 from __future__ import annotations
 
@@ -501,28 +501,32 @@ def cmd_score(
             else:
                 assert rid in pa, f"Missing BioMed-Jev prediction for {rid}"
                 qa = pa[rid]
-                keys = qa["keys"]
-                if pb:
-                    qb = pb[rid]
-                    assert qa["keys"] == qb["keys"], f"Key mismatch on {rid}"
-                    mp = [(qa["map_probs"][i] + qb["map_probs"][i]) / 2.0 for i in range(len(keys))]
-                    qs = (qa, qb)
+                if "map" in qa and "map_probs" not in qa and not pb:
+                    m_map = qa["map"]
+                    m_ex = qa.get("exact")
                 else:
-                    mp = qa["map_probs"]
-                    qs = (qa,)
-                idx = max(range(len(keys)), key=mp.__getitem__)
-                k = keys[idx]
-                if k in REASON_KEYS:
-                    m_map, m_ex = k, None
-                else:
-                    xs = [
-                        q["exact_probs"][0]
-                        for q in qs
-                        if q.get("exact_probs") and max(range(len(keys)), key=q["map_probs"].__getitem__) == idx
-                    ]
-                    pe = sum(xs) / len(xs) if xs else None
-                    m_map = k
-                    m_ex = (pe >= threshold) if pe is not None else True
+                    keys = qa["keys"]
+                    if pb:
+                        qb = pb[rid]
+                        assert qa["keys"] == qb["keys"], f"Key mismatch on {rid}"
+                        mp = [(qa["map_probs"][i] + qb["map_probs"][i]) / 2.0 for i in range(len(keys))]
+                        qs = (qa, qb)
+                    else:
+                        mp = qa["map_probs"]
+                        qs = (qa,)
+                    idx = max(range(len(keys)), key=mp.__getitem__)
+                    k = keys[idx]
+                    if k in REASON_KEYS:
+                        m_map, m_ex = k, None
+                    else:
+                        xs = [
+                            q["exact_probs"][0]
+                            for q in qs
+                            if q.get("exact_probs") and max(range(len(keys)), key=q["map_probs"].__getitem__) == idx
+                        ]
+                        pe = sum(xs) / len(xs) if xs else None
+                        m_map = k
+                        m_ex = (pe >= threshold) if pe is not None else True
                 src = "model"
 
             res = classify_ladder(tax[hk], lad["gold_path"], m_map, m_ex)
@@ -591,8 +595,9 @@ def main() -> None:
     p_score.add_argument("--preds-dir", type=Path, required=True, help="Directory containing rows_all_<condition>.jsonl")
     p_score.add_argument("--out-dir", type=Path, default=None, help="Directory for scored_<condition>.jsonl and summary_<condition>.json (defaults to --preds-dir)")
     p_score.add_argument("--condition", choices=["img", "text"], default="img")
-    p_score.add_argument("--preds-a", type=Path, default=None, help="BioMed-Jev adapter A predictions JSONL (e.g. E2r3)")
-    p_score.add_argument("--preds-b", type=Path, default=None, help="Optional BioMed-Jev adapter B predictions JSONL (e.g. E2r3b)")
+    p_score.add_argument("--preds", type=Path, default=None, help="BioMed-Jev single-adapter predictions JSONL (raw probs or biomed_jev.infer output)")
+    p_score.add_argument("--preds-a", type=Path, default=None, help="Alias for --preds (or adapter A predictions for custom two-adapter ensembling)")
+    p_score.add_argument("--preds-b", type=Path, default=None, help="Optional adapter B predictions JSONL for custom two-adapter ensembling")
     p_score.add_argument("--threshold", type=float, default=0.55, help="Exact-match probability threshold (default: 0.55)")
     p_score.add_argument("--bootstrap", type=int, default=2000, help="Number of image-clustered bootstrap resamples")
 
@@ -602,12 +607,13 @@ def main() -> None:
         cmd_prep(args.data_dir, args.raw_dir, args.out_dir, models, args.stem, args.condition)
     else:
         out_dir = args.out_dir or args.preds_dir
+        preds_primary = args.preds or args.preds_a
         cmd_score(
             args.data_dir,
             args.preds_dir,
             out_dir,
             args.condition,
-            args.preds_a,
+            preds_primary,
             args.preds_b,
             args.threshold,
             args.bootstrap,
