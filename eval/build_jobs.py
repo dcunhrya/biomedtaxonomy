@@ -63,8 +63,6 @@ def _get_role(item: dict[str, Any]) -> str:
     role = item.get("granularity_role")
     if role:
         return str(role)
-    if item.get("beyond_image") is True or item.get("decidability") == "beyond_image":
-        return "beyond_image"
     return "level"
 
 
@@ -161,7 +159,7 @@ def build_taxonomy(
     extra = extra_aliases or {}
 
     for it in items:
-        if _get_role(it) not in ("level", "beyond_image"):
+        if _get_role(it) != "level":
             continue
         hk = it["hierarchy_key"]
         for o in [it["gold"]] + list(it.get("options") or []):
@@ -180,7 +178,7 @@ def build_taxonomy(
 
     for lad in ladders:
         its = [by_id[iid] for iid in _extract_turn_item_ids(lad) if iid in by_id]
-        dec = [it for it in its if _get_role(it) in ("level", "beyond_image")]
+        dec = [it for it in its if _get_role(it) == "level"]
         if len(dec) < 2:
             continue
         if "anatomical system is acted on" in (dec[-1].get("open_question") or ""):
@@ -351,9 +349,9 @@ def build_all(
 
     for lad in ladders:
         its = [by_id[iid] for iid in _extract_turn_item_ids(lad)]
-        dec = [it for it in its if _get_role(it) in ("level", "beyond_image")]
+        dec = [it for it in its if _get_role(it) == "level"]
         if len(dec) < 2:
-            excluded["single_decidable_level"] += 1
+            excluded["single_level"] += 1
             continue
 
         lid = lad["ladder_id"]
@@ -397,7 +395,6 @@ def build_all(
             "modality": dec[0]["modality"],
             "modality_class": dec[0].get("modality_class") or lad.get("modality") or dec[0]["modality"],
             "source_group": lad.get("source_group") or dec[0].get("source_group"),
-            "has_beyond_image": any(_get_role(it) == "beyond_image" for it in dec),
             "n_levels": len(gold_path),
             "item_ids": [it["item_id"] for it in dec],
             "question": q,

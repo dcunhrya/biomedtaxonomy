@@ -103,9 +103,8 @@ def main() -> None:
     mod_sub = collections.Counter(r["modality"] for r in sample)
     lvl_all = collections.Counter(r["n_levels"] for r in ladders)
     lvl_sub = collections.Counter(r["n_levels"] for r in sample)
-    bi_sub = sum(bool(r.get("has_beyond_image")) for r in sample)
 
-    print(f"Sampled {len(sample)} / {len(ladders)} ladders (seed={args.seed}, beyond_image={bi_sub})")
+    print(f"Sampled {len(sample)} / {len(ladders)} ladders (seed={args.seed})")
     print(f"Levels: all={dict(lvl_all)} | sample={dict(lvl_sub)}")
     for m in sorted(mod_all):
         print(

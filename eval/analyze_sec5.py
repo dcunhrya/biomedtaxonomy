@@ -434,7 +434,7 @@ def main() -> None:
             ts = [
                 t
                 for t in sorted(lad["turns"], key=lambda x: x["turn"])
-                if items_by_id[t["item_id"]].get("granularity_role", "level") in ("level", "beyond_image")
+                if items_by_id[t["item_id"]].get("granularity_role", "level") == "level"
             ]
             c_full = float(all(hits_img[disp][t["item_id"]] == 1.0 for t in ts))
             o_full = float(r["bucket"] == "full_hit")

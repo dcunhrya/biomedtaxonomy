@@ -3,7 +3,7 @@
 
 Outputs under `--out-dir`:
   - `closed_metrics_v72.json`      (per-level L0/L1/L2, overall, text floor, label prior, vision gain,
-                                    2/3-turn HCA/Partial/Depth, granularity_set vs level vs beyond_image)
+                                    2/3-turn HCA/Partial/Depth, granularity_set vs all items)
   - `patterns_v72.json`            (coarsest vs finest imaging-type vision gain + Holm-corrected p-values)
   - `open_jev_metrics_v72.json`    (optional per-turn BioMed-Jev 8-class shares + controlled-pair CIs)
   - `contamination_audit_v72.json` (literature vs public dataset audit & PMC recency slopes)
@@ -324,7 +324,6 @@ def main() -> None:
         "gset_L2": lambda it: bool(it.get("granularity_set")) and int(it["level"]) == 2,
         "gset_no_skew": lambda it: bool(it.get("granularity_set")) and not bool(it.get("prior_skew")),
         "level_no_skew": lambda it: it.get("granularity_role", "level") == "level" and not bool(it.get("prior_skew")),
-        "beyond_image": lambda it: it.get("granularity_role") == "beyond_image",
         "all": lambda it: True,
         "all_L0": lambda it: int(it["level"]) == 0,
         "all_L1": lambda it: int(it["level"]) == 1,
