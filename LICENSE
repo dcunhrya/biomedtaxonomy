@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 BioMedTaxonomy-Bench Authors
+Copyright (c) 2026 BioMedTaxonomy Authors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -24,8 +24,8 @@ SOFTWARE.
 
 Note on Benchmark Data & Judge Weights:
 This MIT License applies to the code and protocol documentation in this
-repository. The BioMedTaxonomy-Bench dataset (images, items, ladders, and
-provenance metadata hosted at https://huggingface.co/datasets/mmbu/BioMedTaxonomy-Bench-v72)
+repository. The BioMedTaxonomy dataset (images, items, ladders, and
+provenance metadata hosted at https://huggingface.co/datasets/mmbu/biomedtaxonomy)
 is released under CC BY-NC-SA 4.0 subject to individual source-dataset and
 PubMed Central article licenses recorded in provenance.csv. The BioMed-Jev
 judge LoRA weights (hosted at https://huggingface.co/mmbu/BioMed-Jev) are

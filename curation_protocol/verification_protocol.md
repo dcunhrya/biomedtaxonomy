@@ -1,6 +1,6 @@
 # Independent Verification & Human Audit Protocol
 
-Every literature panel collected under `curation_rules.md` undergoes independent cross-model verification against the full PMC article text, figure caption, cropped image, and license record before entering BioMedTaxonomy-Bench, followed by a blind human end-to-end audit.
+Every literature panel collected under `curation_rules.md` undergoes independent cross-model verification against the full PMC article text, figure caption, cropped image, and license record before entering BioMedTaxonomy, followed by a blind human end-to-end audit.
 
 ---
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standalone unit & integration tests for BioMedTaxonomy-Bench job building and scoring.
+"""Standalone unit & integration tests for BioMedTaxonomy job building and scoring.
 
 Run:
   pytest tests/test_scoring.py

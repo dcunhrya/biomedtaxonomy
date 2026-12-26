@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""OpenAI `/v1/responses` Batch API runner for BioMedTaxonomy-Bench.
+"""OpenAI `/v1/responses` Batch API runner for BioMedTaxonomy.
 
 Supports dual-image inputs, size-bounded chunking (<= 500 reqs and <= 55 MB per file),
 and an in-flight batch cap (`--max-inflight`) to stay within enqueued-token limits.
@@ -303,7 +303,7 @@ def cmd_submit(
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="OpenAI Batch API runner for BioMedTaxonomy-Bench.")
+    ap = argparse.ArgumentParser(description="OpenAI Batch API runner for BioMedTaxonomy.")
     ap.add_argument("cmd", choices=["canary", "submit", "poll", "collect"])
     ap.add_argument("--model", default="gpt-6.2-astra", help="OpenAI model ID (default: gpt-6.2-astra)")
     ap.add_argument(

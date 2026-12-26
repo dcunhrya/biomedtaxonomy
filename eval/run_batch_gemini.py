@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Google Gemini Batch API runner for BioMedTaxonomy-Bench (`gemini-4-neon`).
+"""Google Gemini Batch API runner for BioMedTaxonomy (`gemini-4-neon`).
 
 Uses the Gemini File Batch API (`google-genai`) with low thinking level and
 automatic size-bounded JSONL chunking (<= 2,500 reqs and <= 300 MB per file).
@@ -319,7 +319,7 @@ def cmd_poll_collect(
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Google Gemini Batch API runner for BioMedTaxonomy-Bench.")
+    ap = argparse.ArgumentParser(description="Google Gemini Batch API runner for BioMedTaxonomy.")
     ap.add_argument("cmd", choices=["canary", "submit", "poll", "collect"])
     ap.add_argument("--model", default="gemini-4-neon", help="Gemini model ID (default: gemini-4-neon)")
     ap.add_argument(

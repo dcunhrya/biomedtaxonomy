@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build single-turn open-ended hierarchical VQA and closed-MCQ jobs for BioMedTaxonomy-Bench.
+"""Build single-turn open-ended hierarchical VQA and closed-MCQ jobs for BioMedTaxonomy.
 
 Supports both the released cleaned dataset schema (`items.jsonl`, `ladders.jsonl`,
 and optional `taxonomies.json`) and backward-compatible raw v7.2 fields.
@@ -495,7 +495,7 @@ def build_all(
 
 def main() -> None:
     ap = argparse.ArgumentParser(
-        description="Build open-ended hierarchical VQA and closed-MCQ jobs from BioMedTaxonomy-Bench."
+        description="Build open-ended hierarchical VQA and closed-MCQ jobs from BioMedTaxonomy."
     )
     ap.add_argument(
         "--data-dir",

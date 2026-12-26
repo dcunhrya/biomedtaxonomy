@@ -279,7 +279,7 @@ def _find_raw(search_dirs: list[Path], filename: str) -> Path:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Compute Section 5 analyses (Exp. 1-3) for BioMedTaxonomy-Bench.")
+    ap = argparse.ArgumentParser(description="Compute Section 5 analyses (Exp. 1-3) for BioMedTaxonomy.")
     ap.add_argument("--data-dir", type=Path, default=Path("data"), help="Directory with items.jsonl, ladders.jsonl, and optional lit_metadata.csv")
     ap.add_argument("--work-dir", type=Path, default=Path("work"), help="Working directory containing raw/ and scored/ subdirectories")
     ap.add_argument("--closed-raw-dirs", type=str, default=None, help="Comma-separated directories to search for closed_v72_{img,text}__*.jsonl (defaults to <work-dir>/raw)")

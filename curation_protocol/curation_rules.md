@@ -1,6 +1,6 @@
-# Open-Access Literature Curation Rules (BioMedTaxonomy-Bench)
+# Open-Access Literature Curation Rules (BioMedTaxonomy)
 
-This document specifies the collection protocol used to curate **888 verified clinical panels from 859 open-access PubMed Central (PMC) articles** across **10 clinical taxonomies** (8 core radiology/ultrasound axes + 2 chest X-ray and GI endoscopy expansion axes, yielding 2,191 multi-turn items in BioMedTaxonomy-Bench).
+This document specifies the collection protocol used to curate **888 verified clinical panels from 859 open-access PubMed Central (PMC) articles** across **10 clinical taxonomies** (8 core radiology/ultrasound axes + 2 chest X-ray and GI endoscopy expansion axes, yielding 2,191 multi-turn items in BioMedTaxonomy).
 
 ---
 

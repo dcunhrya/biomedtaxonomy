@@ -1,16 +1,16 @@
-# BioMedTaxonomy-Bench
+# BioMedTaxonomy
 
-Official evaluation code, statistical analysis suite, and open-access literature curation protocol for **BioMedTaxonomy-Bench: Localizing Perception Errors Across Biomedical Hierarchies**.
+Official evaluation code, statistical analysis suite, and open-access literature curation protocol for **BioMedTaxonomy: Localizing Visual Perception Errors in Vision-Language Models**.
 
-- **Benchmark Dataset (Hugging Face):** `https://huggingface.co/datasets/mmbu/BioMedTaxonomy-Bench-v72`
+- **Benchmark Dataset (Hugging Face):** `https://huggingface.co/datasets/mmbu/biomedtaxonomy`
 - **Open-Answer Judge Weights (`BioMed-Jev`):** `https://huggingface.co/mmbu/BioMed-Jev`
-- **Code & Protocol Repository:** `https://github.com/dcunhrya/biomedtaxonomy-bench`
+- **Code & Protocol Repository:** `https://github.com/dcunhrya/biomedtaxonomy`
 
 ---
 
 ## Overview
 
-**BioMedTaxonomy-Bench** evaluates biomedical vision-language models across **2,231 images** (**2,479 image files** including 248 paired marked/unmarked dual-view ROI images) and **5,381 questions** organized into **2,231 strictly multi-turn coarse-to-fine ladders** (1,312 two-level and 919 three-level) spanning **12 imaging modalities**, **51 domain-native taxonomies**, and **329 gold labels** drawn from **26 screened public classification datasets** and **859 open-access PubMed Central (PMC) articles** (888 verified clinical panels).
+**BioMedTaxonomy** evaluates biomedical vision-language models across **2,231 images** (**2,479 image files** including 248 paired marked/unmarked dual-view ROI images) and **5,381 questions** organized into **2,231 strictly multi-turn coarse-to-fine ladders** (1,312 two-level and 919 three-level) spanning **12 imaging modalities**, **51 domain-native taxonomies**, and **329 gold labels** drawn from **26 screened public classification datasets** and **859 open-access PubMed Central (PMC) articles** (888 verified clinical panels).
 
 Every ladder supports two paired evaluation formats derived from the identical taxonomy tree:
 
@@ -22,7 +22,7 @@ Every ladder supports two paired evaluation formats derived from the identical t
 ## Repository Layout
 
 ```text
-biomedtaxonomy-bench/
+biomedtaxonomy/
 ├── eval/
 │   ├── build_jobs.py            # Build taxonomy DAG, BioMed-Jev candidate lists, & open/closed job JSONLs
 │   ├── run_vllm.py              # Single-GPU vLLM runner for all 11 pinned open-weight VLMs (dual-image)
@@ -58,8 +58,8 @@ biomedtaxonomy-bench/
 We recommend [uv](https://docs.astral.sh/uv/) with Python `>= 3.11`:
 
 ```bash
-git clone https://github.com/dcunhrya/biomedtaxonomy-bench.git
-cd biomedtaxonomy-bench
+git clone https://github.com/dcunhrya/biomedtaxonomy.git
+cd biomedtaxonomy
 
 # Base installation (scoring, bootstrap analyses, unit tests)
 uv sync --extra dev
@@ -81,7 +81,7 @@ Download the benchmark dataset and single-adapter BioMed-Jev judge from Hugging 
 
 ```bash
 uv run --with huggingface-hub hf download \
-  mmbu/BioMedTaxonomy-Bench-v72 --repo-type dataset --local-dir ./data
+  mmbu/biomedtaxonomy --repo-type dataset --local-dir ./data
 
 uv run --with huggingface-hub hf download \
   mmbu/BioMed-Jev --local-dir ./biomed_jev
@@ -223,7 +223,7 @@ The `curation_protocol/` directory documents the full four-step pipeline used to
 
 ## Benchmark Canary String
 
-To discourage accidental inclusion of BioMedTaxonomy-Bench in web-scale training corpora, please retain the following canary GUID when redistributing benchmark items or evaluation prompts:
+To discourage accidental inclusion of BioMedTaxonomy in web-scale training corpora, please retain the following canary GUID when redistributing benchmark items or evaluation prompts:
 
 ```text
 BIOMEDTAXONOMY-BENCH-CANARY 8285854b-e050-4544-8a4c-c22dc8bf3adf
@@ -234,7 +234,7 @@ BIOMEDTAXONOMY-BENCH-CANARY 8285854b-e050-4544-8a4c-c22dc8bf3adf
 ## License
 
 - **Code & Protocol Documentation (this repository):** MIT License (`LICENSE`).
-- **Dataset (`mmbu/BioMedTaxonomy-Bench-v72`):** `CC BY-NC-SA 4.0` subject to per-source and per-article licenses recorded in `provenance.csv`.
+- **Dataset (`mmbu/biomedtaxonomy`):** `CC BY-NC-SA 4.0` subject to per-source and per-article licenses recorded in `provenance.csv`.
 - **Judge Weights (`mmbu/BioMed-Jev`):** Apache-2.0 License.
 
 ---
@@ -243,9 +243,9 @@ BIOMEDTAXONOMY-BENCH-CANARY 8285854b-e050-4544-8a4c-c22dc8bf3adf
 
 ```bibtex
 @inproceedings{dcunha2026biomedtaxonomy,
-  title     = {BioMedTaxonomy-Bench: Localizing Perception Errors Across Biomedical Hierarchies},
+  title     = {BioMedTaxonomy: Localizing Visual Perception Errors in Vision-Language Models},
   author    = {D'Cunha, Ryan and Lozano, Alejandro and Yeung-Levy, Serena},
   year      = {2026},
-  url       = {https://github.com/dcunhrya/biomedtaxonomy-bench}
+  url       = {https://github.com/dcunhrya/biomedtaxonomy}
 }
 ```

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Single-GPU vLLM runner for BioMedTaxonomy-Bench open-weight VLMs (11 pinned models).
+"""Single-GPU vLLM runner for BioMedTaxonomy open-weight VLMs (11 pinned models).
 
 Features:
   - Supports dual-image items (`image` + `image2`) via `limit_mm_per_prompt={"image": 2}`.
@@ -85,7 +85,7 @@ def prepare_octomed_7b(patch_dir: Path | None = None) -> tuple[Path, bool]:
 
 def parse_args() -> argparse.Namespace:
     ap = argparse.ArgumentParser(
-        description="Run pinned open-weight VLMs via vLLM on BioMedTaxonomy-Bench jobs."
+        description="Run pinned open-weight VLMs via vLLM on BioMedTaxonomy jobs."
     )
     ap.add_argument("--images-dir", type=Path, default=Path("data/images"), help="Directory containing benchmark images")
     ap.add_argument("--jobs", type=Path, default=Path("work/open_hier_v72_img.jsonl"), help="Input job JSONL file")

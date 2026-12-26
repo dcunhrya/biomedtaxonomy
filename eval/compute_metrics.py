@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compute comprehensive BioMedTaxonomy-Bench metrics with image-clustered bootstrap resamples.
+"""Compute comprehensive BioMedTaxonomy metrics with image-clustered bootstrap resamples.
 
 Outputs under `--out-dir`:
   - `closed_metrics_v72.json`      (per-level L0/L1/L2, overall, text floor, label prior, vision gain,
@@ -261,7 +261,7 @@ def compute_ladder_metrics(
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Compute full BioMedTaxonomy-Bench closed, pattern, and audit metrics.")
+    ap = argparse.ArgumentParser(description="Compute full BioMedTaxonomy closed, pattern, and audit metrics.")
     ap.add_argument("--data-dir", type=Path, default=Path("data"), help="Directory containing items.jsonl, ladders.jsonl, and optional lit_metadata.csv")
     ap.add_argument("--raw-dir", type=Path, default=Path("work/raw"), help="Directory containing closed_v72_{img,text}__<model>.jsonl")
     ap.add_argument("--jev-dir", type=Path, default=Path("work/jev"), help="Optional directory containing per-turn BioMed-Jev classes_v72_FINALr3.jsonl")
@@ -573,7 +573,7 @@ def main() -> None:
         (args.out_dir / "contamination_audit_v72.json").write_text(json.dumps(audit_out, indent=2), encoding="utf-8")
 
     # Summary Markdown
-    lines = ["# BioMedTaxonomy-Bench Verification Summary\n"]
+    lines = ["# BioMedTaxonomy Verification Summary\n"]
     lines.append(f"Models evaluated (complete closed img+text): {len(available_models)}\n")
     lines.append("| Model | L0 | L1 | L2 | Overall | Text | Gain | Ladder | Partial | Depth | Parse(i/t) |")
     lines.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|")

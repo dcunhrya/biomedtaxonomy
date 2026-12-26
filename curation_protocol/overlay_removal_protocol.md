@@ -1,6 +1,6 @@
 # Overlay Removal & Dual-View Protocol
 
-BioMedTaxonomy-Bench prevents models from exploiting author-drawn lesion pointers as spatial shortcuts while never occluding or distorting clinically relevant pathology. We handle image annotations through two complementary mechanisms:
+BioMedTaxonomy prevents models from exploiting author-drawn lesion pointers as spatial shortcuts while never occluding or distorting clinically relevant pathology. We handle image annotations through two complementary mechanisms:
 
 1. **Blind-verified inpainting for literature panels** (381 / 888 PMC panels cleaned of author-drawn arrows, circles, calipers, and context text).
 2. **Dual-view marked + unmarked presentation for public ROI datasets** (248 primary images / 443 items; 2,479 total image files including overlay-free pairs).
@@ -58,7 +58,7 @@ Across the 888 released literature panels, **381 panels** had burned-in marks re
 
 For public classification/detection benchmarks whose questions refer to a specific marked region of interest (e.g., *"boxed region"*, *"marked region"*, *"outlined region"* on ChestX-Det, NIH ChestX-ray8, or surgical/dermoscopy overlays), removing the box entirely would make multi-finding images ambiguous, whereas showing *only* the marked image risks box lines occluding subtle margins.
 
-BioMedTaxonomy-Bench resolves this via **paired dual-view evaluation** on all **248 ROI-marked primary images (443 items)**, bringing the released dataset to **2,479 total image files** (2,231 primary images + 248 overlay-free pairs):
+BioMedTaxonomy resolves this via **paired dual-view evaluation** on all **248 ROI-marked primary images (443 items)**, bringing the released dataset to **2,479 total image files** (2,231 primary images + 248 overlay-free pairs):
 
 - **Image 1 (`image_id`)**: The primary image showing the region of interest marked with a uniform standardized overlay.
 - **Image 2 (`image2_id`)**: The exact same underlying image **without** the overlay.

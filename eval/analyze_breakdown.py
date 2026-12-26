@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compute Section 5.4 perception-breakdown, shared blind-spot, and oncology clinical-risk analyses.
 
-Reads the released BioMedTaxonomy-Bench artifacts plus scored open-VQA (`scored_img.jsonl`) and
+Reads the released BioMedTaxonomy artifacts plus scored open-VQA (`scored_img.jsonl`) and
 closed-MCQ (`closed_v72_{img,text}__<model>.jsonl`) outputs, computing 2,000 image-clustered
 bootstrap CIs and optionally generating Figure 5 (`fig_breakdown.pdf`) and Appendix B.2 LaTeX tables.
 

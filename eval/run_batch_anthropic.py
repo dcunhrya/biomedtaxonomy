@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Anthropic Message Batches API runner for BioMedTaxonomy-Bench (Claude Opus 5.5 & Sonnet 5.5).
+"""Anthropic Message Batches API runner for BioMedTaxonomy (Claude Opus 5.5 & Sonnet 5.5).
 
 Uses validated low-effort decoding parameters:
   - claude-opus-5-5:   max_tokens=1024, output_config={"effort": "low"}
@@ -272,7 +272,7 @@ def cmd_poll_collect(
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Anthropic Batch API runner for BioMedTaxonomy-Bench.")
+    ap = argparse.ArgumentParser(description="Anthropic Batch API runner for BioMedTaxonomy.")
     ap.add_argument("cmd", choices=["canary", "submit", "poll", "collect"])
     ap.add_argument("--models", default="claude-opus-5-5,claude-sonnet-5-5", help="Comma-separated model IDs")
     ap.add_argument("--stem", default="open_hier_v72_img", help="Job JSONL file stem inside --jobs-dir")

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Score BioMedTaxonomy-Bench Closed MCQ (5,381 items across 2,231 multi-turn ladders).
+"""Score BioMedTaxonomy Closed MCQ (5,381 items across 2,231 multi-turn ladders).
 
 Computes:
   - Per-level image and text-only accuracy (L0, L1, L2) with 95% image-clustered bootstrap CIs
@@ -216,7 +216,7 @@ def score_model(
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Score BioMedTaxonomy-Bench Closed MCQ runs.")
+    ap = argparse.ArgumentParser(description="Score BioMedTaxonomy Closed MCQ runs.")
     ap.add_argument("--data-dir", type=Path, default=Path("data"), help="Directory containing items.jsonl and ladders.jsonl")
     ap.add_argument("--raw-dir", type=Path, default=Path("work/raw"), help="Directory containing closed_v72_{img,text}__<model>.jsonl")
     ap.add_argument("--out-dir", type=Path, default=Path("work/scored"), help="Output directory for JSON score summary")

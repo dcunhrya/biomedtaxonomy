@@ -1,5 +1,5 @@
 {
-  "schema_name": "BioMedTaxonomy-Bench Literature Curation Schema",
+  "schema_name": "BioMedTaxonomy Literature Curation Schema",
   "schema_version": "1.0",
   "description": "17-column tabular extraction schema used with the Paperclip dataset builder to curate single-diagnosis, clinically verified figure panels from open-access PubMed Central (PMC) articles for hierarchical biomedical VQA.",
   "row_key_format": "fig:<PMCID>:<figure_number>:<panel_id> (panel_id = 'whole' for single-panel figures)",
