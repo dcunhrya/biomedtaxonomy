@@ -1,6 +1,6 @@
 # BioMedTaxonomy
 
-Official evaluation code, statistical analysis suite, and open-access literature curation protocol for **BioMedTaxonomy: Localizing Visual Perception Errors in Vision-Language Models**.
+Official evaluation code, statistical analysis suite, and open-access literature curation protocol for **BioMedTaxonomy: Evaluating Vision-Language Models Across Levels of Visual Granularity in Biomedicine**.
 
 - **Benchmark Dataset (Hugging Face):** `https://huggingface.co/datasets/mmbu/biomedtaxonomy`
 - **Open-Answer Judge Weights (`BioMed-Jev`):** `https://huggingface.co/mmbu/BioMed-Jev`
@@ -242,10 +242,11 @@ BIOMEDTAXONOMY-BENCH-CANARY 8285854b-e050-4544-8a4c-c22dc8bf3adf
 ## Citation
 
 ```bibtex
-@inproceedings{dcunha2026biomedtaxonomy,
-  title     = {BioMedTaxonomy: Localizing Visual Perception Errors in Vision-Language Models},
-  author    = {D'Cunha, Ryan and Lozano, Alejandro and Yeung-Levy, Serena},
-  year      = {2026},
-  url       = {https://github.com/dcunhrya/biomedtaxonomy}
+@misc{dcunha2027biomedtaxonomy,
+  title  = {BioMedTaxonomy: Evaluating Vision-Language Models Across Levels of Visual Granularity in Biomedicine},
+  author = {D'Cunha, Ryan and Lozano, Alejandro and Yeung-Levy, Serena},
+  year   = {2027},
+  note   = {Preprint},
+  url    = {https://github.com/dcunhrya/biomedtaxonomy}
 }
 ```
