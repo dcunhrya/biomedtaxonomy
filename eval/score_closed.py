@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Score BioMedTaxonomy Closed MCQ (5,381 items across 2,231 multi-turn ladders).
+"""Score BioMedTaxonomy Closed MCQ (5,452 items across 2,231 multi-turn ladders).
 
 Computes:
   - Per-level image and text-only accuracy (L0, L1, L2) with 95% image-clustered bootstrap CIs
   - Multi-turn ladder metrics across all 2,231 ladders:
-      * Ladder HCA (all turns correct), plus 2-level (n=1,312) and 3-level (n=919) breakdowns
+      * Ladder HCA (all turns correct), plus 2-level (n=1,241) and 3-level (n=990) breakdowns
       * Partial (mean per-ladder fraction correct)
       * Depth (mean deepest contiguous correct prefix fraction)
   - Paired vision gain (`img - text`) and excess over non-visual floor (`img - max(text, label_prior)`)

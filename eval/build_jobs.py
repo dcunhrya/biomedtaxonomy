@@ -8,13 +8,13 @@ Outputs in `--out-dir`:
   - `taxonomy_v72.json`            : Taxonomy DAG per `hierarchy_key` (nodes, parents,
                                      children, ancestors, descendants, aliases)
   - `ladders_open_hier_v72.jsonl`  : All multi-level ladders (2,231 in v7.2:
-                                     1,312 2-level + 919 3-level across 51 taxonomies
+                                     1,241 2-level + 990 3-level across 51 taxonomies
                                      and 12 imaging modalities)
   - `open_hier_v72_img.jsonl`      : Single-turn open VQA image jobs
   - `open_hier_v72_text.jsonl`     : Matched text-only open VQA jobs
   - `cands_open_hier_v72.jsonl`    : Gold-blind candidate lists (<= 26 nodes) for BioMed-Jev
-  - `closed_v72_img.jsonl`         : Multi-turn closed MCQ image jobs (5,381 items)
-  - `closed_v72_text.jsonl`        : Matched text-only closed MCQ jobs (5,381 items)
+  - `closed_v72_img.jsonl`         : Multi-turn closed MCQ image jobs (5,452 items)
+  - `closed_v72_text.jsonl`        : Matched text-only closed MCQ jobs (5,452 items)
   - `build_summary.json`           : Counts and integrity summary
 
 Example:

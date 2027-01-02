@@ -10,7 +10,7 @@ Official evaluation code, statistical analysis suite, and open-access literature
 
 ## Overview
 
-**BioMedTaxonomy** evaluates biomedical vision-language models across **2,231 images** (**2,479 image files** including 248 paired marked/unmarked dual-view ROI images) and **5,381 questions** organized into **2,231 strictly multi-turn coarse-to-fine ladders** (1,312 two-level and 919 three-level) spanning **12 imaging modalities**, **51 domain-native taxonomies**, and **329 gold labels** drawn from **26 screened public classification datasets** and **859 open-access PubMed Central (PMC) articles** (888 verified clinical panels).
+**BioMedTaxonomy** evaluates biomedical vision-language models across **2,231 images** (**2,479 image files** including 248 paired marked/unmarked dual-view ROI images) and **5,452 questions** organized into **2,231 strictly multi-turn coarse-to-fine ladders** (1,241 two-level and 990 three-level) spanning **12 imaging modalities**, **51 domain-native taxonomies**, and **330 gold labels** drawn from **26 screened public classification datasets** and **859 open-access PubMed Central (PMC) articles** (888 verified clinical panels).
 
 Every ladder supports two paired evaluation formats derived from the identical taxonomy tree:
 
